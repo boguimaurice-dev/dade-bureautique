@@ -1,390 +1,572 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dadé Bureautique — Saisie & Traduction — Bouaké</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --paper: #E9E3D2;
-    --paper-deep: #DED5BC;
-    --ink: #1E2A38;
-    --ink-soft: #3D4A57;
-    --gold: #9C7A2E;
-    --gold-bright: #B8912F;
-    --wax: #7C2D26;
-    --rule: #B9AF98;
-    --white-ish: #F6F3EA;
-  }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dadé Bureautique — Saisie & Traduction Haute Précision | Bouaké</title>
+  
+  <!-- Fonts Google : Plus Jakarta Sans & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 
-  *{ box-sizing:border-box; }
-  html,body{ margin:0; padding:0; }
+  <style>
+    :root {
+      --bg-main: #0B0F17;
+      --bg-card: rgba(18, 24, 38, 0.7);
+      --bg-card-hover: rgba(28, 36, 56, 0.85);
+      --border-card: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(245, 158, 11, 0.3);
+      
+      --text-main: #F9FAFB;
+      --text-muted: #9CA3AF;
+      --text-dim: #6B7280;
+      
+      --accent-gold: #F59E0B;
+      --accent-green: #10B981;
+      --accent-green-hover: #059669;
 
-  body{
-    background: var(--paper);
-    background-image:
-      radial-gradient(circle at 15% 8%, rgba(156,122,46,0.05), transparent 40%),
-      radial-gradient(circle at 85% 92%, rgba(124,45,38,0.04), transparent 45%);
-    color: var(--ink);
-    font-family: 'Source Sans 3', sans-serif;
-    -webkit-font-smoothing: antialiased;
-    line-height: 1.5;
-  }
+      --radius-bento: 24px;
+      --radius-sm: 12px;
+      --radius-pill: 9999px;
+      
+      --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
 
-  .wrap{
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 56px 24px 80px;
-  }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  /* ---------- HERO ---------- */
-  .eyebrow{
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 12.5px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--gold);
-    text-align: center;
-    margin: 0 0 28px;
-  }
+    body {
+      background-color: var(--bg-main);
+      background-image: 
+        radial-gradient(circle at 10% 10%, rgba(59, 130, 246, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(245, 158, 11, 0.06) 0%, transparent 45%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 100px;
+    }
 
-  .hero{
-    display:flex;
-    align-items:center;
-    gap: 22px;
-    justify-content:center;
-    margin-bottom: 18px;
-  }
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
 
-  .initial{
-    flex: 0 0 auto;
-    width: 84px;
-    height: 84px;
-    border: 1.5px solid var(--gold);
-    outline: 5px solid var(--paper);
-    box-shadow: 0 0 0 6px rgba(156,122,46,0.28);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-family: 'Fraunces', serif;
-    font-weight: 600;
-    font-size: 46px;
-    color: var(--wax);
-    background: var(--white-ish);
-    border-radius: 2px;
-  }
+    /* ---------- HEADER & HERO SECTION ---------- */
+    header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
 
-  h1{
-    font-family: 'Fraunces', serif;
-    font-weight: 600;
-    font-size: clamp(34px, 6vw, 50px);
-    letter-spacing: -0.01em;
-    margin: 0;
-    color: var(--ink);
-    line-height: 1.05;
-  }
+    .badge-location {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-pill);
+      color: var(--accent-gold);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
 
-  .tagline{
-    text-align:center;
-    max-width: 480px;
-    margin: 0 auto 6px;
-    font-size: 17px;
-    color: var(--ink-soft);
-  }
+    .badge-location::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background-color: var(--accent-green);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--accent-green);
+    }
 
-  .place{
-    text-align:center;
-    font-family:'IBM Plex Mono', monospace;
-    font-size: 12px;
-    letter-spacing: 0.06em;
-    color: var(--gold);
-    margin: 6px 0 40px;
-  }
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 16px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #D1D5DB 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
 
-  hr.rule{
-    border: none;
-    border-top: 1px solid var(--rule);
-    margin: 0 0 40px;
-  }
+    .hero-subtitle {
+      font-size: clamp(16px, 2vw, 19px);
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto 32px;
+      font-weight: 400;
+    }
 
-  /* ---------- INTRO ---------- */
-  .intro{
-    font-size: 16px;
-    color: var(--ink-soft);
-    max-width: 560px;
-    margin: 0 auto 48px;
-    text-align: center;
-  }
-  .intro strong{ color: var(--ink); font-weight:600; }
+    .hero-cta-group {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
 
-  /* ---------- LEDGER ---------- */
-  .ledger-title{
-    font-family:'IBM Plex Mono', monospace;
-    font-size: 12.5px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--wax);
-    margin: 0 0 14px;
-    display:flex;
-    align-items:center;
-    gap: 12px;
-  }
-  .ledger-title::after{
-    content:"";
-    flex:1;
-    height:1px;
-    background: var(--rule);
-  }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--accent-green);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 14px 28px;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      transition: var(--transition);
+      box-shadow: 0 4px 20px rgba(16, 185, 129, 0.3);
+    }
 
-  .card{
-    background: var(--white-ish);
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    padding: 6px 22px;
-    margin-bottom: 40px;
-  }
+    .btn-primary:hover {
+      background-color: var(--accent-green-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+    }
 
-  .row{
-    display:flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 20px;
-    padding: 18px 0;
-  }
-  .row + .row{
-    border-top: 1px dashed var(--rule);
-  }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 15px;
+      padding: 14px 28px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-card);
+      text-decoration: none;
+      transition: var(--transition);
+    }
 
-  .row-label{
-    font-size: 15.5px;
-    color: var(--ink);
-  }
-  .row-label .sub{
-    display:block;
-    font-size: 13px;
-    color: var(--ink-soft);
-    margin-top: 3px;
-  }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
 
-  .price{
-    font-family:'IBM Plex Mono', monospace;
-    font-weight: 600;
-    font-size: 15.5px;
-    color: var(--wax);
-    white-space: nowrap;
-    text-align: right;
-  }
-  .price .unit{
-    display:block;
-    font-weight: 500;
-    font-size: 11px;
-    color: var(--gold);
-    letter-spacing: 0.04em;
-    margin-top: 2px;
-  }
+    /* ---------- BENTO GRID STRUCTURE ---------- */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+      margin-bottom: 48px;
+    }
 
-  /* ---------- FOR WHOM ---------- */
-  .forwhom{
-    text-align:center;
-    margin: 0 0 56px;
-  }
-  .forwhom-title{
-    font-family:'IBM Plex Mono', monospace;
-    font-size: 12px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin: 0 0 14px;
-  }
-  .chips{
-    display:flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    justify-content: center;
-  }
-  .chip{
-    font-size: 13.5px;
-    color: var(--ink-soft);
-    border: 1px solid var(--rule);
-    border-radius: 999px;
-    padding: 7px 15px;
-    background: rgba(255,255,255,0.4);
-  }
+    .bento-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-bento);
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
 
-  /* ---------- CONTACT / SEAL ---------- */
-  .seal-wrap{
-    text-align: center;
-    padding-top: 20px;
-  }
+    .bento-card:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(255, 255, 255, 0.18);
+      transform: translateY(-3px);
+    }
 
-  .seal-title{
-    font-family:'Fraunces', serif;
-    font-style: italic;
-    font-weight: 500;
-    font-size: 21px;
-    color: var(--ink);
-    margin: 0 0 8px;
-  }
+    .card-col-7 { grid-column: span 7; }
+    .card-col-5 { grid-column: span 5; }
+    .card-col-4 { grid-column: span 4; }
+    .card-col-8 { grid-column: span 8; }
 
-  .seal-sub{
-    font-size: 14.5px;
-    color: var(--ink-soft);
-    margin: 0 0 28px;
-  }
+    .card-header {
+      margin-bottom: 24px;
+    }
 
-  .cta{
-    display:inline-flex;
-    align-items:center;
-    gap: 10px;
-    background: var(--wax);
-    color: var(--white-ish);
-    text-decoration:none;
-    font-family:'Source Sans 3', sans-serif;
-    font-weight: 600;
-    font-size: 15.5px;
-    padding: 14px 30px;
-    border-radius: 3px;
-    letter-spacing: 0.01em;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-    box-shadow: 0 1px 0 rgba(0,0,0,0.1);
-  }
-  .cta:hover{
-    transform: translateY(-1px);
-    box-shadow: 0 6px 14px rgba(124,45,38,0.25);
-  }
-  .cta:focus-visible{
-    outline: 3px solid var(--gold-bright);
-    outline-offset: 3px;
-  }
+    .card-tag {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 8px;
+      display: block;
+    }
 
-  .contact-details{
-    margin-top: 26px;
-    font-family:'IBM Plex Mono', monospace;
-    font-size: 13px;
-    color: var(--ink-soft);
-    display:flex;
-    flex-direction:column;
-    gap: 6px;
-  }
-  .contact-details a{
-    color: var(--ink-soft);
-  }
+    .card-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
 
-  footer{
-    text-align:center;
-    margin-top: 60px;
-    font-family:'Fraunces', serif;
-    font-style: italic;
-    font-size: 13.5px;
-    color: var(--gold);
-  }
+    .card-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
 
-  @media (max-width: 480px){
-    .wrap{ padding: 40px 18px 64px; }
-    .hero{ flex-direction:column; gap: 14px; }
-    .card{ padding: 4px 16px; }
-    .row{ flex-direction:column; align-items:flex-start; gap: 4px; }
-    .price{ text-align:left; }
-  }
+    /* LISTES DE PRIX */
+    .price-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: auto;
+    }
 
-  @media (prefers-reduced-motion: reduce){
-    .cta{ transition:none; }
-  }
-</style>
+    .price-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: var(--radius-sm);
+    }
+
+    .price-info .title {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text-main);
+    }
+
+    .price-info .subtitle {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    .price-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--accent-gold);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .price-value .unit {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* BADGES SEGMENTS CLIENTS */
+    .chips-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .chip {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-card);
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: var(--transition);
+    }
+
+    .chip:hover {
+      background: rgba(245, 158, 11, 0.1);
+      border-color: var(--border-accent);
+      color: var(--accent-gold);
+    }
+
+    /* GRILLE D'ENGAGEMENT QUALITY */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .stat-box {
+      background: rgba(0, 0, 0, 0.2);
+      padding: 16px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-card);
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* ---------- FOOTER CONVERSION ---------- */
+    .conversion-footer {
+      background: linear-gradient(135deg, rgba(18, 24, 38, 0.9) 0%, rgba(11, 15, 23, 0.95) 100%);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-bento);
+      padding: 48px 32px;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .conversion-footer h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .conversion-footer p {
+      color: var(--text-muted);
+      max-width: 520px;
+      margin: 0 auto 28px;
+      font-size: 15px;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    .contact-links a {
+      color: var(--text-main);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .contact-links a:hover {
+      color: var(--accent-gold);
+    }
+
+    /* ---------- DOCK MOBILE FLOTTANT ---------- */
+    .mobile-floating-bar {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      right: 20px;
+      background: rgba(18, 24, 38, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 12px 20px;
+      border-radius: var(--radius-pill);
+      z-index: 1000;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mobile-bar-title {
+      font-weight: 700;
+      color: var(--text-main);
+      font-size: 13px;
+    }
+
+    .mobile-bar-sub {
+      color: var(--accent-gold);
+      font-size: 11px;
+    }
+
+    /* ---------- RESPONSIVE BREAKPOINTS ---------- */
+    @media (max-width: 992px) {
+      .card-col-7, .card-col-5, .card-col-4, .card-col-8 {
+        grid-column: span 12;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 24px 16px; }
+      .bento-card { padding: 20px; }
+      .price-item { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .price-value { text-align: left; }
+      .mobile-floating-bar { display: flex; }
+      body { padding-bottom: 120px; }
+    }
+  </style>
 </head>
 <body>
-  <div class="wrap">
 
-    <p class="eyebrow">Bureautique · Saisie · Traduction</p>
-
-    <div class="hero">
-      <div class="initial">D</div>
+  <div class="container">
+    
+    <!-- HEADER HERO -->
+    <header>
+      <div class="badge-location">Bouaké · Côte d'Ivoire</div>
       <h1>Dadé Bureautique</h1>
+      <p class="hero-subtitle">
+        Saisie professionnelle, mise en forme rigoureuse et traduction de vos documents. Un travail précis, livré dans les délais.
+      </p>
+      <div class="hero-cta-group">
+        <a href="https://wa.me/2250151740187?text=Bonjour%2C%20je%20souhaite%20obtenir%20un%20devis%20pour%20un%20service%20de%20saisie%20ou%20de%20traduction." class="btn-primary" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+          Commander sur WhatsApp
+        </a>
+        <a href="mailto:scriptorium@mbbm.tech" class="btn-secondary">
+          Envoyer un document
+        </a>
+      </div>
+    </header>
+
+    <!-- BENTO GRID -->
+    <div class="bento-grid">
+      
+      <!-- MODULE SAISIE DE TEXTE -->
+      <div class="bento-card card-col-7">
+        <div class="card-header">
+          <span class="card-tag">Traitement de Texte</span>
+          <h2 class="card-title">Saisie & Formatting</h2>
+          <p class="card-desc">Saisie exacte de vos manuscrits, mémoires, cours et documents administratifs avec mise en page soignée.</p>
+        </div>
+        <div class="price-list">
+          <div class="price-item">
+            <div class="price-info">
+              <div class="title">Page Standard</div>
+              <div class="subtitle">Texte continu simple (~300 mots)</div>
+            </div>
+            <div class="price-value">
+              400 FCFA
+              <span class="unit">par page</span>
+            </div>
+          </div>
+          <div class="price-item">
+            <div class="price-info">
+              <div class="title">Page Complexe</div>
+              <div class="subtitle">Tableaux, formules scientifiques, mise en page avancée</div>
+            </div>
+            <div class="price-value">
+              700 FCFA
+              <span class="unit">par page</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE TRADUCTION -->
+      <div class="bento-card card-col-5">
+        <div class="card-header">
+          <span class="card-tag">Services Linguistiques</span>
+          <h2 class="card-title">Traduction</h2>
+          <p class="card-desc">Fidélité contextuelle et rigueur terminologique en Français ↔ Anglais.</p>
+        </div>
+        <div class="price-list">
+          <div class="price-item">
+            <div class="price-info">
+              <div class="title">Traduction Simple</div>
+              <div class="subtitle">Correspondance, articles, textes généraux</div>
+            </div>
+            <div class="price-value">
+              40 FCFA
+              <span class="unit">par mot</span>
+            </div>
+          </div>
+          <div class="price-item">
+            <div class="price-info">
+              <div class="title">Traduction Technique</div>
+              <div class="subtitle">Juridique, contrats, rapports officiels</div>
+            </div>
+            <div class="price-value">
+              90 FCFA
+              <span class="unit">par mot</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE AUDIENCE & SEGMENTATION -->
+      <div class="bento-card card-col-8">
+        <div class="card-header">
+          <span class="card-tag">Secteurs Accompagnés</span>
+          <h2 class="card-title">Pour qui travaillons-nous ?</h2>
+          <p class="card-desc">Un accompagnement adapté aux exigences spécifiques de chaque catégorie de clients.</p>
+        </div>
+        <div class="chips-wrapper">
+          <span class="chip">Étudiants & Mémoires</span>
+          <span class="chip">Avocats & Notaires</span>
+          <span class="chip">PME & Commerçants</span>
+          <span class="chip">ONG & Associations</span>
+          <span class="chip">Paroisses & Communautés</span>
+          <span class="chip">Particuliers</span>
+        </div>
+      </div>
+
+      <!-- MODULE ENGAGEMENTS QUALITY -->
+      <div class="bento-card card-col-4">
+        <div class="card-header">
+          <span class="card-tag">Garanties</span>
+          <h2 class="card-title">Engagements Pro</h2>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Confidentiel</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number">Express</div>
+            <div class="stat-label">Livraison Réactive</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number">Zéro</div>
+            <div class="stat-label">Coquille</div>
+          </div>
+        </div>
+      </div>
+
     </div>
-    <p class="tagline">Vos documents saisis, traduits et mis en forme avec soin — proprement, rapidement, à votre mesure.</p>
-    <p class="place">Bouaké · Côte d'Ivoire</p>
 
-    <hr class="rule">
-
-    <p class="intro">
-      Un manuscrit à taper, un mémoire à mettre en forme, un document à traduire ?
-      <strong>Dadé Bureautique</strong> s'occupe de vos textes du premier mot au dernier —
-      avec la précision d'un travail fait sérieusement, page après page.
-    </p>
-
-    <p class="ledger-title">Saisie de texte</p>
-    <div class="card">
-      <div class="row">
-        <div class="row-label">Page standard
-          <span class="sub">Texte simple, environ 300 mots</span>
-        </div>
-        <div class="price">400 FCFA
-          <span class="unit">par page</span>
-        </div>
-      </div>
-      <div class="row">
-        <div class="row-label">Page complexe
-          <span class="sub">Tableaux, formules ou mise en page spécifique</span>
-        </div>
-        <div class="price">700 FCFA
-          <span class="unit">par page</span>
-        </div>
-      </div>
-    </div>
-
-    <p class="ledger-title">Traduction</p>
-    <div class="card">
-      <div class="row">
-        <div class="row-label">Traduction simple
-          <span class="sub">Français ↔ Anglais</span>
-        </div>
-        <div class="price">40 FCFA
-          <span class="unit">par mot</span>
-        </div>
-      </div>
-      <div class="row">
-        <div class="row-label">Traduction technique
-          <span class="sub">Juridique, technique ou document officiel</span>
-        </div>
-        <div class="price">90 FCFA
-          <span class="unit">par mot</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="forwhom">
-      <p class="forwhom-title">Pour qui</p>
-      <div class="chips">
-        <span class="chip">Étudiants & mémoires</span>
-        <span class="chip">Avocats & notaires</span>
-        <span class="chip">PME & commerçants</span>
-        <span class="chip">ONG & associations</span>
-        <span class="chip">Paroisses & communautés</span>
-        <span class="chip">Particuliers</span>
-      </div>
-    </div>
-
-    <hr class="rule">
-
-    <div class="seal-wrap">
-      <p class="seal-title">Un document à saisir ou à traduire ?</p>
-      <p class="seal-sub">Écrivez-moi vos besoins — réponse rapide, devis gratuit.</p>
-
-      <a class="cta" href="https://wa.me/2250151740187?text=Bonjour%2C%20je%20souhaite%20un%20devis%20pour%20un%20service%20de%20saisie%20ou%20de%20traduction." target="_blank" rel="noopener">
-        Écrire sur WhatsApp
+    <!-- PIED DE PAGE / APPEL À L'ACTION -->
+    <div class="conversion-footer">
+      <h2>Un document à saisir ou à traduire ?</h2>
+      <p>Transmettez votre fichier ou la photo de votre manuscrit directement sur WhatsApp pour obtenir un devis gratuit et immédiat.</p>
+      
+      <a href="https://wa.me/2250151740187?text=Bonjour%2C%20je%20souhaite%20obtenir%20un%20devis%20gratuit." class="btn-primary" target="_blank" rel="noopener">
+        Demander un Devis Gratuit sur WhatsApp
       </a>
 
-      <div class="contact-details">
-        <span>WhatsApp — 01 51 74 01 87</span>
-        <a href="mailto:scriptorium@mbbm.tech">scriptorium@mbbm.tech</a>
+      <div class="contact-links">
+        <span>WhatsApp : <strong>01 51 74 01 87</strong></span>
+        <span>•</span>
+        <span>Email : <a href="mailto:scriptorium@mbbm.tech">scriptorium@mbbm.tech</a></span>
       </div>
     </div>
 
-    <footer>Dadé Bureautique — un service tenu avec soin, page après page.</footer>
-
   </div>
+
+  <!-- DOCK MOBILE FLOTTANT -->
+  <div class="mobile-floating-bar">
+    <div>
+      <div class="mobile-bar-title">Dadé Bureautique</div>
+      <div class="mobile-bar-sub">Bouaké · Devis Gratuit</div>
+    </div>
+    <a href="https://wa.me/2250151740187?text=Bonjour%2C%20je%20souhaite%20un%20devis." class="btn-primary" style="padding: 10px 18px; font-size: 13px;" target="_blank" rel="noopener">
+      WhatsApp
+    </a>
+  </div>
+
 </body>
 </html>
